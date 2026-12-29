@@ -77,7 +77,7 @@ footer a{font:600 1.5rem var(--serif);overflow-wrap:anywhere}
 </head>
 <body>
 <div class="w">
-<div class="top"><span>SNZ</span><nav><a href="#demo">Demo</a><a href="#alsa">ALSA</a><a href="#notes">conflict-safe-notes</a><a href="#guardrails">aws-iac-guardrails</a><a href="#contact">Contact</a><button id="th" type="button" aria-label="Switch between light and dark theme">Theme</button></nav></div>
+<div class="top"><span>SNZ</span><nav><a href="#demo">Demo</a><a href="#alsa">ALSA</a><a href="#notes">conflict-safe-notes</a><a href="#guardrails">aws-iac-guardrails</a><a href="#opensource">Open source</a><a href="#contact">Contact</a><button id="th" type="button" aria-label="Switch between light and dark theme">Theme</button></nav></div>
 
 <header>
 <h1>Salsa Nursana Zulfikar</h1>
@@ -161,6 +161,20 @@ footer a{font:600 1.5rem var(--serif);overflow-wrap:anywhere}
 </ul>
 <div class="not"><h3>What it doesn’t cover</h3><ul><li>The database and container modules (<code>rds-postgres</code>, <code>ecs-service</code>) were never applied. They bill by the hour, so they rely on static checks, mocked tests and a cost estimate.</li><li>The real AWS run was one region and one time. Nothing was tested over time or under load.</li><li>The baseline is small on purpose, and the CIS mapping is informational, not a compliance claim.</li></ul></div>
 <p class="links"><a href="https://github.com/salsaNZ12/aws-iac-guardrails">Code on GitHub</a><a href="https://salsanz12.github.io/aws-iac-guardrails/">Live scorecard</a><a href="https://github.com/salsaNZ12/aws-iac-guardrails/actions/workflows/ci.yml">CI runs</a></p>
+</section>
+
+<section class="sec case" id="opensource" aria-labelledby="ot">
+<h2 id="ot">Open source: Checkov</h2>
+<p class="stack">A fix submitted to Checkov, the infrastructure-as-code security scanner from Palo Alto Networks. Python. Found and drafted with AI assistance; reviewed and tested on my machine.</p>
+<h3>Problem</h3>
+<p>Two checks for AWS snapshot lifecycle policies (<code>CKV_AWS_255</code> and <code>CKV_AWS_256</code>) stopped at the first backup schedule with a cross-region copy. A later, unencrypted copy could still pass.</p>
+<h3>Fix</h3>
+<ul>
+<li>Every schedule is now checked before a policy can pass.</li>
+<li>Regression tests cover a later unencrypted schedule, all encrypted schedules and no copy rule.</li>
+</ul>
+<div class="not"><h3>Status</h3><ul><li>Open, awaiting maintainer review. Not merged yet.</li></ul></div>
+<p class="links"><a href="https://github.com/bridgecrewio/checkov/pull/8059">Pull request #8059</a><a href="https://github.com/bridgecrewio/checkov/issues/8058">Issue #8058</a></p>
 </section>
 
 <section class="sec" id="about"><h2>About</h2><p>I focus on building web applications where access control, concurrency safety and data privacy are enforced at the server boundary, not left to chance in the interface. I got into building web apps because I like solving problems and seeing them work, and I want to build things people actually use.</p><p style="margin-top:.9rem">ALSA began because I struggled with the project management tools I was using, and I wanted one that uses AI without putting project data at risk. I built it solo over about five to six months with AI-assisted development.</p><p style="margin-top:.9rem">I applied the same idea to cloud infrastructure in aws-iac-guardrails: a rule the system enforces is safer than one people have to remember.</p></section>
